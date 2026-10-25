@@ -63,5 +63,7 @@ public class DaoImplJDBC implements Dao {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-}
+	@Override
+	public boolean writeInventory(ArrayList<Product> inventory) {
+return false;
+}}

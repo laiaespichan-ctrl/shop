@@ -12,6 +12,8 @@ import utils.Constants;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JOptionPane;
+
 
 import java.awt.Font;
 import javax.swing.SwingConstants;
@@ -121,12 +123,12 @@ public class ShopView extends JFrame implements ActionListener, KeyListener {
 		btnRemoveProduct.addActionListener(this);
 
 		btnExportInventory = new JButton("0. Exportar inventario");
-		btnRemoveProduct.setHorizontalAlignment(SwingConstants.LEFT);
-		btnRemoveProduct.setFont(new Font("Tahoma", Font.PLAIN, 15));
-		btnRemoveProduct.setBounds(99, 240, 236, 40);
+		btnExportInventory.setHorizontalAlignment(SwingConstants.LEFT);
+		btnExportInventory.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		btnExportInventory.setBounds(99, 240, 236, 40);
 		contentPane.add(btnExportInventory);
 		// listen button
-		btnRemoveProduct.addActionListener(this);
+		btnExportInventory.addActionListener(this);
 
 	}
 
@@ -151,8 +153,9 @@ public class ShopView extends JFrame implements ActionListener, KeyListener {
 		if (e.getKeyChar() == '9') {
 			this.openProductView(Constants.OPTION_REMOVE_PRODUCT);
 		}
-
-	}
+		if( e.getKeyChar() == '0'){
+            this.exportInventory();
+	}}
 
 	@Override
 	public void keyReleased(KeyEvent e) {
@@ -174,6 +177,9 @@ public class ShopView extends JFrame implements ActionListener, KeyListener {
 		}
 		if (e.getSource() == btnRemoveProduct) {
 			this.openProductView(Constants.OPTION_REMOVE_PRODUCT);
+		}
+		if (e.getSource() == btnExportInventory) {
+			this.exportInventory();
 		}
 
 	}
@@ -202,6 +208,16 @@ public class ShopView extends JFrame implements ActionListener, KeyListener {
 		// set visibility of dialog
 		dialog.setModal(true);
 		dialog.setVisible(true);
+	}
+	public void exportInventory() {
+		if(shop.writeInventory()) {
+			JOptionPane.showMessageDialog(this, "Inventario exportado", "Exportar inventario",
+					JOptionPane.INFORMATION_MESSAGE);
+		}else {
+			JOptionPane.showMessageDialog(this, "Error al exportar", "Exportar inventario",
+					JOptionPane.ERROR_MESSAGE);
+		}
+		
 	}
 
 }
