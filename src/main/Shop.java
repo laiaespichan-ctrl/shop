@@ -17,13 +17,13 @@ import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
-
+import dao.Dao;
 public class Shop {
 	private Amount cash = new Amount(100.00);
 //	private Product[] inventory;
 	private ArrayList<Product> inventory;
-	// add the attribute dao implfile
-	private DaoImplFile dao;
+	// add the attribute Dao;
+	private Dao dao;
 	private int numberProducts;
 //	private Sale[] sales;
 	private ArrayList<Sale> sales;
