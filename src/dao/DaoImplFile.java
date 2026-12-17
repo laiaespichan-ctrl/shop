@@ -3,7 +3,7 @@ package dao;
 import java.io.*;
 import java.util.ArrayList;
 import model.*;
-
+import java.time.*;
 public class DaoImplFile implements Dao {
 
 	@Override
@@ -75,17 +75,16 @@ public class DaoImplFile implements Dao {
 
 	@Override
 	public boolean writeInventory(ArrayList<Product> inventory) {
-		File f = new File("files/outputInventory.txt");
+	    LocalDate today = LocalDate.now();
+		File f = new File("files/inventory_" + today.toString()+ ".txt");
 
-		try {
-			FileWriter fw = new FileWriter(f);
-
+		try (FileWriter fw = new FileWriter(f)){
+            int count= 0;
 			for (Product p : inventory) {
-				fw.write("Product:" + p.getName() + ";Wholesaler Price:" + p.getWholesalerPrice().getValue() + ";Stock:"
-						+ p.getStock() + ",\n");
+				count++;
+				fw.write(count + "Product:" + p.getName() + ";Stock:" + p.getStock() + ";\n");					
 			}
-
-			fw.close();
+			fw.write("Total number of products:" + count + ";\n");
 			return true;
 
 		} catch (IOException e) {
