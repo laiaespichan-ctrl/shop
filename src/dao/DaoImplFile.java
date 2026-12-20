@@ -82,7 +82,7 @@ public class DaoImplFile implements Dao {
             int count= 0;
 			for (Product p : inventory) {
 				count++;
-				fw.write(count + "Product:" + p.getName() + ";Stock:" + p.getStock() + ";\n");					
+				fw.write(count + ";Product:" + p.getName() + ";Stock:" + p.getStock() + ";\n");					
 			}
 			fw.write("Total number of products:" + count + ";\n");
 			return true;
@@ -91,4 +91,12 @@ public class DaoImplFile implements Dao {
 			return false;
 		}
 	}
+	@Override
+	public void addProduct(Product product){
 }
+	@Override
+	public void deleteProduct(int productId){
+}
+    @Override
+    public void updateProduct(Product product){
+}}

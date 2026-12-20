@@ -1,6 +1,6 @@
 package main;
 
-import dao.DaoImplFile;
+import dao.DaoImplJDBC;
 import model.Product;
 import model.Sale;
 import model.Amount;
@@ -23,7 +23,7 @@ public class Shop {
 //	private Product[] inventory;
 	private ArrayList<Product> inventory;
 	// add the attribute Dao;
-	private Dao dao;
+	private DaoImplJDBC dao;
 	private int numberProducts;
 //	private Sale[] sales;
 	private ArrayList<Sale> sales;
@@ -35,7 +35,7 @@ public class Shop {
 		inventory = new ArrayList<Product>();
 		sales = new ArrayList<Sale>();
 		// add dao in the constructor
-		dao = new DaoImplFile();
+		dao = new DaoImplJDBC();
 	}
 
 	public Amount getCash() {
@@ -198,11 +198,16 @@ public class Shop {
 	private void readInventory() {
 
 		// change the filereader logic
+		dao.connect();
 		inventory = dao.getInventory();
+				dao.disconnect();
 	}
 	//add writeinventory
 	public boolean writeInventory() {
-		return dao.writeInventory(inventory);
+		dao.connect();
+		boolean result = dao.writeInventory(inventory);
+		dao.disconnect();
+		return result;
 	}
 
 	/**
@@ -474,6 +479,20 @@ public class Shop {
 		}
 		inventory.add(product);
 		numberProducts++;
+		dao.connect();
+		dao.addProduct(product);
+		dao.disconnect();
+	}
+	public void updateProduct(Product product) {
+		dao.connect();
+		dao.updateProduct(product);
+		dao.disconnect();
+	}
+	public void deleteProduct(Product product) {
+		inventory.remove(product);
+		dao.connect();
+		dao.deleteProduct(product.getId());
+		dao.disconnect();
 	}
 
 	/**
