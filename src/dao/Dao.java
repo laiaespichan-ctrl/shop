@@ -13,5 +13,8 @@ public interface Dao {
 	// get inventory y write inventory
 	ArrayList<Product> getInventory();
     boolean writeInventory (ArrayList<Product>inventory);
+    public void addProduct(Product product);
+    public void deleteProduct(int productId);
+    public void updateProduct(Product product);
 }
 

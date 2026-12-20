@@ -211,10 +211,10 @@ public class ShopView extends JFrame implements ActionListener, KeyListener {
 	}
 	public void exportInventory() {
 		if(shop.writeInventory()) {
-			JOptionPane.showMessageDialog(this, "Inventario exportado", "Exportar inventario",
+			JOptionPane.showMessageDialog(this, "Inventario exportado correctamente", "Exportar inventario",
 					JOptionPane.INFORMATION_MESSAGE);
 		}else {
-			JOptionPane.showMessageDialog(this, "Error al exportar", "Exportar inventario",
+			JOptionPane.showMessageDialog(this, "Error al exportar inventario", "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
 		
